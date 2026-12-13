@@ -140,6 +140,60 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 .score-grid .score-card:nth-child(even){padding-left:.9rem;}
 .score-grid .sc-n{margin-bottom:.6rem;}
 .score-grid .sc-l{font-size:.86rem;line-height:1.5;}
+
+/* Daily Five: interactive */
+.nn{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s;user-select:none;}
+.nn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.nn .nn-check{display:flex;align-items:center;justify-content:center;transition:background .15s;}
+.nn .nn-check svg{width:1rem;height:1rem;fill:none;stroke:var(--black);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .15s;}
+.nn.on{border-color:var(--gold);background:rgba(212,172,46,.08);}
+.nn.on .nn-check{background:var(--gold);}
+.nn.on .nn-check svg{opacity:1;}
+.nn-today{display:flex;justify-content:space-between;align-items:baseline;margin:.6rem 0 .45rem;font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);}
+.nn-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.02em;color:var(--dim);}
+.nn-num b{color:var(--gold);font-weight:400;}
+.nn-bar{height:4px;background:var(--black-3);border-radius:2px;margin-bottom:1rem;overflow:hidden;}
+.nn-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s;}
+.nn-hint{text-align:center;font-size:.84rem;color:var(--dim);margin-top:.9rem;min-height:1.3em;}
+.nn-hint.full{color:var(--gold);font-weight:600;}
+
+/* Sample program */
+.pg{background:var(--black-2);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:.4rem;}
+.pg-head{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--border);}
+.pg-week{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.03em;line-height:1;}
+.pg-sub{font-size:.8rem;color:var(--dim);margin-top:.2rem;}
+.pg-done{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.04em;color:var(--gold);}
+.pg-sess{display:flex;justify-content:space-between;align-items:center;width:100%;padding:1rem 1.2rem;background:none;border:0;border-bottom:1px solid var(--border);color:var(--white);text-align:left;font:inherit;cursor:pointer;}
+.pg-sess:last-child{border-bottom:0;}
+.pg-sess .t{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.03em;line-height:1;}
+.pg-sess .m{font-size:.82rem;color:var(--dim);margin-top:.25rem;}
+.pg-sess .go{font-size:.8rem;color:var(--gold);font-weight:700;white-space:nowrap;}
+.pg-sess.complete .go{color:var(--green);}
+.pg-back{display:flex;align-items:center;gap:.4rem;padding:.9rem 1.2rem;background:none;border:0;border-bottom:1px solid var(--border);color:var(--gold);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;width:100%;text-align:left;}
+.pg-title{padding:1rem 1.2rem .4rem;}
+.pg-title .t{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.03em;line-height:1;}
+.pg-title .m{font-size:.82rem;color:var(--dim);margin-top:.25rem;}
+.pg-prog{height:3px;background:var(--black-3);margin:.6rem 1.2rem .4rem;border-radius:2px;overflow:hidden;}
+.pg-prog i{display:block;height:100%;background:var(--gold);transition:width .25s;}
+.pg-ex{border-top:1px solid var(--border);}
+.pg-exh{display:grid;grid-template-columns:2rem 1fr auto;gap:.8rem;align-items:center;width:100%;padding:.9rem 1.2rem;background:none;border:0;color:var(--white);text-align:left;font:inherit;cursor:pointer;}
+.pg-slot{width:2rem;height:2rem;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--gold);}
+.pg-ex.logged .pg-slot{background:var(--gold);color:var(--black);}
+.pg-exh .n{font-weight:600;font-size:.95rem;line-height:1.25;}
+.pg-exh .r{font-size:.8rem;color:var(--dim);margin-top:.15rem;}
+.pg-exh .l{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
+.pg-exb{display:none;padding:0 1.2rem 1.1rem 4rem;}
+.pg-ex.open .pg-exb{display:block;}
+.pg-cue{font-size:.86rem;color:var(--dim-2);line-height:1.6;border-left:2px solid var(--gold);padding-left:.8rem;margin-bottom:.9rem;}
+.pg-rest{font-size:.78rem;color:var(--dim);margin-bottom:.8rem;}
+.pg-in{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;}
+.pg-in label{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:.25rem;}
+.pg-in input{width:100%;background:var(--black);border:1px solid var(--border);border-radius:4px;color:var(--white);font:inherit;font-size:1rem;padding:.5rem .4rem;text-align:center;}
+.pg-in input:focus{outline:none;border-color:var(--gold);}
+.pg-log{margin-top:.8rem;width:100%;background:var(--gold);color:var(--black);border:0;border-radius:4px;padding:.7rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;cursor:pointer;}
+.pg-ex.logged .pg-log{background:none;color:var(--gold);border:1px solid var(--gold);}
+.pg-finish{padding:1rem 1.2rem 1.2rem;border-top:1px solid var(--border);text-align:center;font-size:.9rem;color:var(--dim);}
+.pg-finish.ready{color:var(--gold);font-weight:600;}
 </style>
 </head>
 <body>
@@ -176,30 +230,12 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
     </div>
   </div>
 
-  <!-- THE STORY -->
-  <div class="section">
-        <h2>Same Scale. Same 193. Two Different Endings.</h2>
-    <div class="story-grid">
-      <div class="story-card loser">
-        <div class="sl">Woman One: The Scale Only</div>
-        <p>She weighs in at 192. Gets a scale and a meal plan. She works hard, gets sick in week two, pushes through anyway, bounces back. By week four her energy is better, her sleep is better, her clothes fit different. She steps on the scale: <strong>193.</strong> One pound up. Everything her body tells her says it's working. The scale says it failed. <strong>That contradiction is where most people quit.</strong></p>
-      </div>
-      <div class="story-card winner">
-        <div class="sl">Woman Two: The Full Picture</div>
-        <p>She weighs in at 192 too. But she gets <strong>measured</strong>, body fat, muscle, waist and hips, blood pressure, resting heart rate, strength on four lifts. She gets a program built for her body, and one job: show up, track her five, train. Week four, she steps on the scale: <strong>193.</strong> Same number. But she doesn't stop at the number, because she can see the whole story. Body fat down. Muscle up. Stronger on nearly every lift. 73% compliance, not perfect, just consistent. <strong>She doesn't quit. She walks into week five fired up, holding proof.</strong></p>
-      </div>
-    </div>
-    <div class="story-punch">The difference was never the work.<br>It was knowing what the work did.</div>
-    <div class="story-true">A true story. One of my clients. This challenge is built to make you woman two.</div>
-    <div class="cta-center"><a href="https://shop.beacons.ai/j_holmes9/a4a35a9b-925c-4d6e-b0d8-b3aea118d684" class="join-btn">Join The Challenge: $79</a><div class="cta-note">Doors close January 9 · We start Sunday, January 10</div></div>
-  </div>
-
   <!-- THE PROBLEM -->
   <div class="section">
         <h2>The Villain Is Guesswork.</h2>
     <div class="promise">
       <div class="pt">The scale is a liar, because it's only one number.</div>
-      <p>Woman one didn't fail. The <strong>system</strong> failed her: one number, no context, no proof. That's the fitness industry's business model, hand you a scale and a meal plan, and let the number decide whether you keep going. For 28 days, we throw that model out. You focus on <strong>only the things fully in your hands</strong>, the daily actions that actually drive change. You do them, you check them off, you're held accountable. That's it. <strong>Control the controllables, and the results take care of themselves.</strong></p>
+      <p>You didn't fail. The <strong>system</strong> failed you: one number, no context, no proof. That's the fitness industry's business model, hand you a scale and a meal plan, and let the number decide whether you keep going. For 28 days, we throw that model out. You focus on <strong>only the things fully in your hands</strong>, the daily actions that actually drive change. You do them, you check them off, you're held accountable. That's it. <strong>Control the controllables, and the results take care of themselves.</strong></p>
     </div>
   </div>
 
@@ -208,13 +244,16 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
     <div class="kicker">The Daily Five</div>
     <h2>Your Non-Negotiables</h2>
     <p class="lead"><strong>Five things a day. That's the whole job.</strong> Each one is 100% in your control, no scale, no mirror, no guessing. Four of the five run every day. Training runs on a schedule, about three days a week, and rest days don't cost you your score. You check them off in the MRS app. Miss the check-in, the day doesn't count.</p>
-    <div class="nn-list">
-      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div><div><div class="nn-name">Sleep</div><div class="nn-rule">7–8 hours minimum last night</div></div><div class="nn-check"></div></div>
-      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div><div><div class="nn-name">Workout</div><div class="nn-rule">Hit your scheduled sessions, about 3x a week. Rest days count.</div></div><div class="nn-check"></div></div>
-      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2 1.2-3 3.5-3 6.5 0 2.5 1.2 3.5 3 3.5"/></svg></div><div><div class="nn-name">Protein</div><div class="nn-rule">Protein with every meal. No counting, no weighing.</div></div><div class="nn-check"></div></div>
-      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.3 6 10.8a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z"/></svg></div><div><div class="nn-name">Water</div><div class="nn-rule">80–100oz minimum today</div></div><div class="nn-check"></div></div>
-      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3c-1.8 0-3 2.2-3 5.2S6.3 12 8 12s3-1.5 3-3.8S9.8 3 8 3zM6 14.5h4v1.8a2 2 0 0 1-4 0zM16 8c-1.8 0-3 2.2-3 5.2S14.3 17 16 17s3-1.5 3-3.8S17.8 8 16 8zM14 19.2h4V21h-4z"/></svg></div><div><div class="nn-name">Movement</div><div class="nn-rule">7,000–10,000 steps today</div></div><div class="nn-check"></div></div>
+    <div class="nn-today"><span>Today</span><span class="nn-num"><b id="nnCount">0</b> / 5</span></div>
+    <div class="nn-bar"><i id="nnBar"></i></div>
+    <div class="nn-list" id="nnList">
+      <div class="nn" role="button" tabindex="0" aria-pressed="false"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div><div><div class="nn-name">Sleep</div><div class="nn-rule">7–8 hours minimum last night</div></div><div class="nn-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></div></div>
+      <div class="nn" role="button" tabindex="0" aria-pressed="false"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div><div><div class="nn-name">Workout</div><div class="nn-rule">Hit your scheduled sessions, about 3x a week. Rest days count.</div></div><div class="nn-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></div></div>
+      <div class="nn" role="button" tabindex="0" aria-pressed="false"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2 1.2-3 3.5-3 6.5 0 2.5 1.2 3.5 3 3.5"/></svg></div><div><div class="nn-name">Protein</div><div class="nn-rule">Protein with every meal. No counting, no weighing.</div></div><div class="nn-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></div></div>
+      <div class="nn" role="button" tabindex="0" aria-pressed="false"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.3 6 10.8a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z"/></svg></div><div><div class="nn-name">Water</div><div class="nn-rule">80–100oz minimum today</div></div><div class="nn-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></div></div>
+      <div class="nn" role="button" tabindex="0" aria-pressed="false"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3c-1.8 0-3 2.2-3 5.2S6.3 12 8 12s3-1.5 3-3.8S9.8 3 8 3zM6 14.5h4v1.8a2 2 0 0 1-4 0zM16 8c-1.8 0-3 2.2-3 5.2S14.3 17 16 17s3-1.5 3-3.8S17.8 8 16 8zM14 19.2h4V21h-4z"/></svg></div><div><div class="nn-name">Movement</div><div class="nn-rule">7,000–10,000 steps today</div></div><div class="nn-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></div></div>
     </div>
+    <div class="nn-hint" id="nnHint">Tap each one as you would in the app.</div>
     <div class="nn-score">Five checks a day · 35 a week · 140 across the 28 days</div>
   </div>
 
@@ -227,6 +266,17 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
       <div class="step"><div class="step-num">3</div><div class="step-body"><div class="st">Graduate With Proof</div><p>28 days later you get your adherence report: up to <strong>140 checkmarks</strong> of proof that you can be consistent. Then Day 29, the door to the full REBUILD.</p></div></div>
     </div>
     <div class="cta-center"><a href="https://shop.beacons.ai/j_holmes9/a4a35a9b-925c-4d6e-b0d8-b3aea118d684" class="join-btn">Join The Challenge: $79</a><div class="cta-note">Doors close January 9 · We start Sunday, January 10</div></div>
+  </div>
+
+  <!-- SAMPLE PROGRAM -->
+  <div class="section">
+    <div class="kicker">Your Program</div>
+    <h2>Open A Session. Log Your Lifts.</h2>
+    <p class="lead">This is a sample Week 1. Yours is built from your intake. Open a session, tap an exercise, and log it the way you will in the app.</p>
+    <div class="pg" id="pg">
+      <div class="pg-head"><div><div class="pg-week">Week 1 of 4</div><div class="pg-sub">3 sessions this week</div></div><div class="pg-done" id="pgDone">0 / 3 done</div></div>
+      <div id="pgBody"></div>
+    </div>
   </div>
 
   <!-- WHAT YOU'RE PROVING -->
@@ -243,12 +293,6 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
       <div class="pt">Day 1 you record five numbers. Day 28 you beat them.</div>
       <p>Your baseline goes on record Day 1. Same tests Day 28. The difference lands in your graduation report, in writing. That is the part nobody else can hand you: <strong>your own proof.</strong></p>
     </div>
-  </div>
-
-  <!-- COST OF WAITING -->
-  <div class="section">
-        <h2>Or Stay Woman One. See How That Goes.</h2>
-    <p class="lead">Another year of letting one number decide whether you keep going. Another program you quit by week three because nobody was watching and nothing was measured. A year from now you'll either have 140 checkmarks of proof, or another story about "next time." <strong>Next time is now.</strong></p>
   </div>
 
   <!-- WHY ME -->
@@ -320,5 +364,45 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
   <div class="footer">MRS™ · REBUILT · Control the Controllables · Coach Justin Holmes</div>
 
 </div>
+<script>
+(function(){
+  // Daily Five: tap to check, live score
+  var nnL=document.getElementById('nnList'); if(nnL){
+    var rows=nnL.querySelectorAll('.nn'), cnt=document.getElementById('nnCount'), bar=document.getElementById('nnBar'), hint=document.getElementById('nnHint');
+    var upd=function(){var n=nnL.querySelectorAll('.nn.on').length; cnt.textContent=n; bar.style.width=(n*20)+'%';
+      hint.className='nn-hint'+(n===5?' full':''); hint.textContent=n===5?'5 / 5. A perfect day, logged.':n===0?'Tap each one as you would in the app.':(5-n)+' to go today.';};
+    rows.forEach(function(r){var t=function(){r.classList.toggle('on'); r.setAttribute('aria-pressed',r.classList.contains('on')); upd();};
+      r.addEventListener('click',t); r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});
+  }
+  // Sample program
+  var P=[{"name": "Session 1", "focus": "Squat + push", "min": 45, "ex": [{"slot": "A", "label": "Main lift", "name": "Goblet Squat", "rx": "3 × 10", "rest": "90 sec", "cue": "Hold weight at chest, push knees out over pinky toes, keep chest tall — heels stay flat the entire set."}, {"slot": "B", "label": "Strength", "name": "Dumbbell Bench Press", "rx": "3 × 10", "rest": "90 sec", "cue": "Lower dumbbells with elbows at 45 degrees from body — not flared, not tucked — press up and slightly together at the top."}, {"slot": "C", "label": "Single leg", "name": "Reverse Lunge", "rx": "2 × 8 each leg", "rest": "60 sec", "cue": "Step directly back and lower the back knee toward the floor — front knee does not travel past the toes and torso stays upright."}, {"slot": "D", "label": "Accessory", "name": "Face Pull", "rx": "2 × 15", "rest": "45 sec", "cue": "Pull directly to face with elbows finishing high and wide — pause one full second at maximum external rotation before returning."}, {"slot": "E", "label": "Core", "name": "Dead Bug", "rx": "2 × 8 each side", "rest": "45 sec", "cue": "Press lower back completely flat into floor before moving — lower opposite arm and leg simultaneously, stop before back lifts."}, {"slot": "F", "label": "Finisher", "name": "Farmer Carry", "rx": "3 × 40 yd", "rest": "60 sec", "cue": "Stand tall, shoulders back and down, core braced — walk with controlled steps and do not let shoulders creep toward ears."}]}, {"name": "Session 2", "focus": "Hinge + pull", "min": 45, "ex": [{"slot": "A", "label": "Main lift", "name": "Romanian Deadlift — Dumbbell", "rx": "3 × 10", "rest": "90 sec", "cue": "Push hips directly back toward the wall behind you, maintain flat back throughout, feel hamstrings load before returning — moment back rounds the set is over."}, {"slot": "B", "label": "Strength", "name": "Lat Pulldown", "rx": "3 × 10", "rest": "90 sec", "cue": "Lean back slightly, pull bar to upper chest with elbows driving down and back — do not round forward or use momentum."}, {"slot": "C", "label": "Single leg", "name": "Step-Up", "rx": "2 × 8 each leg", "rest": "60 sec", "cue": "Drive through the heel of the working leg only — do not push off the back foot, and the working glute should be loaded the entire movement."}, {"slot": "D", "label": "Accessory", "name": "Lateral Raise", "rx": "2 × 12", "rest": "45 sec", "cue": "Slight forward lean, lead with elbows not wrists — raise to shoulder height only, do not shrug at the top."}, {"slot": "E", "label": "Core", "name": "Pallof Press", "rx": "2 × 10 each side", "rest": "45 sec", "cue": "Brace like you are about to take a punch, press out to full extension and hold two seconds — resist every inch of rotation."}, {"slot": "F", "label": "Finisher", "name": "Bike Intervals", "rx": "6 rounds · 40 sec on / 20 off", "rest": "—", "cue": "40 seconds max effort, 20 seconds rest — keep RPM consistent across all intervals."}]}, {"name": "Session 3", "focus": "Full body", "min": 40, "ex": [{"slot": "A", "label": "Main lift", "name": "Box Squat", "rx": "3 × 8", "rest": "90 sec", "cue": "Sit back to the box with control, pause briefly without relaxing, drive through heels to stand — box height sets the range of motion."}, {"slot": "B", "label": "Strength", "name": "Chest-Supported DB Row", "rx": "3 × 10", "rest": "90 sec", "cue": "Lie prone on incline bench, let arms hang fully at bottom to stretch lats, row to hip level — retract shoulder blades at the top."}, {"slot": "C", "label": "Single leg", "name": "Split Squat", "rx": "2 × 8 each leg", "rest": "60 sec", "cue": "Lower straight down — front shin stays vertical and back knee drops directly under the hip — do not lunge forward."}, {"slot": "D", "label": "Accessory", "name": "Push-Up", "rx": "2 × 8–12", "rest": "60 sec", "cue": "Full body tension from head to heel, lower chest to within one inch of floor, fully extend arms at top — no sagging hips."}, {"slot": "E", "label": "Core", "name": "Side Plank", "rx": "2 × 30 sec each side", "rest": "30 sec", "cue": "Straight line from head to feet, drive hip up away from floor — do not let the hip sag or rotate forward."}, {"slot": "F", "label": "Finisher", "name": "Medicine Ball Slam", "rx": "3 × 10", "rest": "60 sec", "cue": "Raise ball overhead, brace core, and slam into floor with full force — catch or pick up and repeat immediately."}]}];
+  var body=document.getElementById('pgBody'), doneEl=document.getElementById('pgDone'); if(!body) return;
+  var logged=P.map(function(s){return s.ex.map(function(){return false;});});
+  var esc=function(t){var d=document.createElement('div'); d.textContent=t; return d.innerHTML;};
+  var complete=function(i){return logged[i].every(Boolean);};
+  function list(){ doneEl.textContent=P.filter(function(_,i){return complete(i);}).length+' / 3 done';
+    body.innerHTML=P.map(function(s,i){var n=logged[i].filter(Boolean).length;
+      return '<button class="pg-sess'+(complete(i)?' complete':'')+'" data-s="'+i+'"><div><div class="t">'+s.name+' · '+esc(s.focus)+'</div><div class="m">6 exercises · about '+s.min+' min'+(n&&!complete(i)?' · '+n+' of 6 logged':'')+'</div></div><span class="go">'+(complete(i)?'Done ✓':'Open')+'</span></button>';}).join('');
+    body.querySelectorAll('.pg-sess').forEach(function(b){b.onclick=function(){open(+b.dataset.s);};});
+  }
+  function open(i){ var s=P[i];
+    body.innerHTML='<button class="pg-back">‹ Week 1</button><div class="pg-title"><div class="t">'+s.name+' · '+esc(s.focus)+'</div><div class="m" id="pgCount"></div></div><div class="pg-prog"><i id="pgProg"></i></div>'+
+      s.ex.map(function(e,j){return '<div class="pg-ex'+(logged[i][j]?' logged':'')+'" data-e="'+j+'"><button class="pg-exh"><span class="pg-slot">'+e.slot+'</span><span><div class="n">'+esc(e.name)+'</div><div class="r">'+esc(e.rx)+'</div></span><span class="l">'+e.label+'</span></button>'+
+        '<div class="pg-exb"><div class="pg-cue">'+esc(e.cue)+'</div><div class="pg-rest">Rest '+esc(e.rest)+'</div><div class="pg-in"><div><label>Weight</label><input inputmode="decimal" placeholder="lb"></div><div><label>Sets</label><input inputmode="numeric" placeholder="'+(parseInt(e.rx)||'')+'"></div><div><label>Reps</label><input inputmode="numeric" placeholder="—"></div><div><label>Effort</label><input inputmode="numeric" placeholder="1–10"></div></div><button class="pg-log">'+(logged[i][j]?'Logged ✓':'Log it')+'</button></div></div>';}).join('')+
+      '<div class="pg-finish" id="pgFinish"></div>';
+    var cnt=function(){var n=logged[i].filter(Boolean).length; document.getElementById('pgCount').textContent=n+' of 6 logged · about '+s.min+' min';
+      document.getElementById('pgProg').style.width=(n/6*100)+'%'; var f=document.getElementById('pgFinish'); f.className='pg-finish'+(n===6?' ready':'');
+      f.textContent=n===6?'Session complete. Your coach sees it right away.':'Log all six to complete the session.';
+      doneEl.textContent=P.filter(function(_,k){return complete(k);}).length+' / 3 done';};
+    body.querySelector('.pg-back').onclick=function(){list(); document.getElementById('pg').scrollIntoView({block:'nearest'});};
+    body.querySelectorAll('.pg-ex').forEach(function(x){var j=+x.dataset.e;
+      x.querySelector('.pg-exh').onclick=function(){var was=x.classList.contains('open'); body.querySelectorAll('.pg-ex.open').forEach(function(o){o.classList.remove('open');}); if(!was) x.classList.add('open');};
+      x.querySelector('.pg-log').onclick=function(){logged[i][j]=!logged[i][j]; x.classList.toggle('logged',logged[i][j]); this.textContent=logged[i][j]?'Logged ✓':'Log it';
+        if(logged[i][j]){x.classList.remove('open'); var nx=x.nextElementSibling; if(nx&&nx.classList.contains('pg-ex')&&!logged[i][+nx.dataset.e]) nx.classList.add('open');} cnt();};});
+    cnt();
+  }
+  list();
+})();
+</script>
 </body>
 </html>
