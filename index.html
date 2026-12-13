@@ -215,6 +215,15 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 .rs-q{margin-top:.9rem;font-size:.9rem;font-style:italic;color:var(--dim-2);line-height:1.5;}
 .rs-q span{display:block;font-style:normal;font-size:.78rem;font-weight:700;color:var(--gold);margin-top:.3rem;}
 .rs-note{font-size:.75rem;color:var(--dim);margin-top:.9rem;text-align:center;}
+
+/* Cohort 1: the real Challenge cards */
+.rc{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:.4rem -1.25rem 0;padding:0 1.25rem .4rem;scrollbar-width:none;}
+.rc::-webkit-scrollbar{display:none;}
+.rc figure{flex:0 0 78%;scroll-snap-align:center;margin:0;}
+.rc img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+.rc figcaption{margin-top:.6rem;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.04em;}
+.rc figcaption small{font-family:'Barlow',sans-serif;font-size:.8rem;letter-spacing:0;color:var(--dim);}
+@media(min-width:720px){.rc{overflow:visible;margin:.4rem 0 0;padding:0;justify-content:center;}.rc figure{flex:0 0 calc(50% - .5rem);max-width:340px;}}
 </style>
 </head>
 <body>
@@ -234,32 +243,11 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
   <div class="section">
     <div class="kicker">Cohort 1 Results</div>
     <h2>What 28 Days Did.</h2>
-    <div class="rs">
-      <div class="rs-card">
-        <div class="rs-name">Jessica</div>
-        <div class="rs-big"><div><b>&minus;3.5&Prime;</b><span>off her waist</span></div><div><b>&minus;12</b><span>bpm resting heart rate</span></div></div>
-        <table class="rs-t">
-          <tr><td>Waist</td><td>33.5&Prime; &rarr; 30&Prime;</td></tr>
-          <tr><td>Resting heart rate</td><td>72 &rarr; 60 bpm</td></tr>
-          <tr><td>Plank</td><td>96 &rarr; 112 sec</td></tr>
-          <tr><td>Push-ups</td><td>8 &rarr; 10</td></tr>
-          <tr><td>Days checked in</td><td>26 of 28</td></tr>
-        </table>
-        <p class="rs-q">&ldquo;Ms. Consistency! Congratulations on 28 days of self investment!&rdquo; <span>Coach Justin</span></p>
-      </div>
-      <div class="rs-card">
-        <div class="rs-name">Jordan <small>(my partner)</small></div>
-        <div class="rs-big"><div><b>+65</b><span>seconds on her plank</span></div><div><b>+4</b><span>push-ups</span></div></div>
-        <table class="rs-t">
-          <tr><td>Plank</td><td>120 &rarr; 185 sec</td></tr>
-          <tr><td>Push-ups</td><td>29 &rarr; 33</td></tr>
-          <tr><td>Waist</td><td>29&Prime; &rarr; 28.5&Prime;</td></tr>
-          <tr><td>Best week</td><td>26 of 35</td></tr>
-        </table>
-        <p class="rs-q">&ldquo;Congratulations Jordan! 28 Days of Proof.&rdquo; <span>Coach Justin</span></p>
-      </div>
+    <div class="rc">
+      <figure><img src="images/cohort1-jessica.jpg" alt="Jessica's 28 Day Challenge card: waist 33.5 to 30 inches, resting heart rate 72 to 60, plank 96 to 112 seconds, push-ups 8 to 10, 26 of 28 days checked in" loading="lazy" width="675" height="1200"><figcaption>Jessica</figcaption></figure>
+      <figure><img src="images/cohort1-jordan.jpg" alt="Jordan's 28 Day Challenge card: plank 120 to 185 seconds, push-ups 29 to 33, waist 29 to 28.5 inches" loading="lazy" width="675" height="1200"><figcaption>Jordan <small>(my partner)</small></figcaption></figure>
     </div>
-    <p class="rs-note">Day 1 and Day 28 numbers recorded in the app. Shared with written permission. Individual results vary.</p>
+    <p class="rs-note">Real Challenge cards from the app, Day 1 and Day 28 numbers. Shared with written permission. Individual results vary.</p>
   </div>
 
   <!-- INSIDE THE APP -->
