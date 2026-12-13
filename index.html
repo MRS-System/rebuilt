@@ -130,6 +130,16 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 .faq summary{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.04em;cursor:pointer;color:var(--white);}
 .faq details p{font-size:.9rem;color:var(--dim-2);line-height:1.7;margin-top:.6rem;}
 @media (max-width:600px){.score-grid{grid-template-columns:1fr;}}
+
+/* line icons (replaces emoji) */
+.ico{width:1.6rem;height:1.6rem;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;}
+.nn .emoji{width:1.6rem;display:flex;align-items:center;justify-content:center;}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--border);}
+.score-grid .score-card{background:none;border:none;border-radius:0;border-bottom:1px solid var(--border);padding:1.1rem .9rem 1.1rem 0;}
+.score-grid .score-card:nth-child(odd){border-right:1px solid var(--border);}
+.score-grid .score-card:nth-child(even){padding-left:.9rem;}
+.score-grid .sc-n{margin-bottom:.6rem;}
+.score-grid .sc-l{font-size:.86rem;line-height:1.5;}
 </style>
 </head>
 <body>
@@ -147,8 +157,7 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 
   <!-- INSIDE THE APP -->
   <div class="section showcase">
-    <div class="kicker">Inside The App</div>
-    <h2>Open The App. See Your Five.</h2>
+        <h2>Open The App. See Your Five.</h2>
     <div class="phone">
       <div class="ph-title">Daily Five</div>
       <div class="ph-sub">Day 12 of 28</div>
@@ -160,17 +169,16 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
       <div class="ph-score">31 / 35<small>Week 2 score · Beat last week to build the streak</small></div>
     </div>
     <div class="score-grid" style="margin-top:1.2rem;">
-      <div class="score-card"><div class="sc-n">📊</div><div class="sc-l"><strong>Numbers, not guesses.</strong> Everything documented, everything retested.</div></div>
-      <div class="score-card"><div class="sc-n">✅</div><div class="sc-l"><strong>Five things a day.</strong> Fully in your control, scored 0 to 5.</div></div>
-      <div class="score-card"><div class="sc-n">👀</div><div class="sc-l"><strong>A coach watching.</strong> I see every check-in and hold you to it.</div></div>
-      <div class="score-card"><div class="sc-n">📋</div><div class="sc-l"><strong>Proof on paper.</strong> Your Day 29 report shows what changed.</div></div>
+      <div class="score-card"><div class="sc-n"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20v-6M11 20V6M16 20v-9M21 20V4" /></svg></div><div class="sc-l"><strong>Numbers, not guesses.</strong> Everything documented, everything retested.</div></div>
+      <div class="score-card"><div class="sc-n"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg></div><div class="sc-l"><strong>Five things a day.</strong> Fully in your control, scored 0 to 5.</div></div>
+      <div class="score-card"><div class="sc-n"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="sc-l"><strong>A coach watching.</strong> I see every check-in and hold you to it.</div></div>
+      <div class="score-card"><div class="sc-n"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9 13h7M9 17h5"/></svg></div><div class="sc-l"><strong>Proof on paper.</strong> Your Day 29 report shows what changed.</div></div>
     </div>
   </div>
 
   <!-- THE STORY -->
   <div class="section">
-    <div class="kicker">Why This Works</div>
-    <h2>Same Scale. Same 193. Two Different Endings.</h2>
+        <h2>Same Scale. Same 193. Two Different Endings.</h2>
     <div class="story-grid">
       <div class="story-card loser">
         <div class="sl">Woman One: The Scale Only</div>
@@ -188,8 +196,7 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 
   <!-- THE PROBLEM -->
   <div class="section">
-    <div class="kicker">The Problem</div>
-    <h2>The Villain Is Guesswork.</h2>
+        <h2>The Villain Is Guesswork.</h2>
     <div class="promise">
       <div class="pt">The scale is a liar, because it's only one number.</div>
       <p>Woman one didn't fail. The <strong>system</strong> failed her: one number, no context, no proof. That's the fitness industry's business model, hand you a scale and a meal plan, and let the number decide whether you keep going. For 28 days, we throw that model out. You focus on <strong>only the things fully in your hands</strong>, the daily actions that actually drive change. You do them, you check them off, you're held accountable. That's it. <strong>Control the controllables, and the results take care of themselves.</strong></p>
@@ -202,19 +209,18 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
     <h2>Your Non-Negotiables</h2>
     <p class="lead"><strong>Five things a day. That's the whole job.</strong> Each one is 100% in your control, no scale, no mirror, no guessing. Four of the five run every day. Training runs on a schedule, about three days a week, and rest days don't cost you your score. You check them off in the MRS app. Miss the check-in, the day doesn't count.</p>
     <div class="nn-list">
-      <div class="nn"><div class="emoji">🛏️</div><div><div class="nn-name">Sleep</div><div class="nn-rule">7–8 hours minimum last night</div></div><div class="nn-check"></div></div>
-      <div class="nn"><div class="emoji">💪</div><div><div class="nn-name">Workout</div><div class="nn-rule">Hit your scheduled sessions, about 3x a week. Rest days count.</div></div><div class="nn-check"></div></div>
-      <div class="nn"><div class="emoji">🥩</div><div><div class="nn-name">Protein</div><div class="nn-rule">Protein with every meal. No counting, no weighing.</div></div><div class="nn-check"></div></div>
-      <div class="nn"><div class="emoji">💧</div><div><div class="nn-name">Water</div><div class="nn-rule">80–100oz minimum today</div></div><div class="nn-check"></div></div>
-      <div class="nn"><div class="emoji">🚶</div><div><div class="nn-name">Movement</div><div class="nn-rule">7,000–10,000 steps today</div></div><div class="nn-check"></div></div>
+      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div><div><div class="nn-name">Sleep</div><div class="nn-rule">7–8 hours minimum last night</div></div><div class="nn-check"></div></div>
+      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div><div><div class="nn-name">Workout</div><div class="nn-rule">Hit your scheduled sessions, about 3x a week. Rest days count.</div></div><div class="nn-check"></div></div>
+      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2 1.2-3 3.5-3 6.5 0 2.5 1.2 3.5 3 3.5"/></svg></div><div><div class="nn-name">Protein</div><div class="nn-rule">Protein with every meal. No counting, no weighing.</div></div><div class="nn-check"></div></div>
+      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.3 6 10.8a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z"/></svg></div><div><div class="nn-name">Water</div><div class="nn-rule">80–100oz minimum today</div></div><div class="nn-check"></div></div>
+      <div class="nn"><div class="emoji"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3c-1.8 0-3 2.2-3 5.2S6.3 12 8 12s3-1.5 3-3.8S9.8 3 8 3zM6 14.5h4v1.8a2 2 0 0 1-4 0zM16 8c-1.8 0-3 2.2-3 5.2S14.3 17 16 17s3-1.5 3-3.8S17.8 8 16 8zM14 19.2h4V21h-4z"/></svg></div><div><div class="nn-name">Movement</div><div class="nn-rule">7,000–10,000 steps today</div></div><div class="nn-check"></div></div>
     </div>
     <div class="nn-score">Five checks a day · 35 a week · 140 across the 28 days</div>
   </div>
 
   <!-- HOW IT WORKS -->
   <div class="section">
-    <div class="kicker">The Plan</div>
-    <h2>28 Days. Same Five. Every Day.</h2>
+        <h2>28 Days. Same Five. Every Day.</h2>
     <div class="steps">
       <div class="step"><div class="step-num">1</div><div class="step-body"><div class="st">Join The Cohort</div><p>Pay $79, get app access, fill out your intake. Doors close Jan 9, <strong>we start Sunday, Jan 10.</strong></p></div></div>
       <div class="step"><div class="step-num">2</div><div class="step-body"><div class="st">Do The Five Daily</div><p>Every morning you open the app and tick your five. Your week scores out of <strong>35</strong>, beat last week to build the streak, and I see every check-in, crushing it or quiet, you'll hear from me. A day only counts if you log it.</p></div></div>
@@ -225,8 +231,7 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 
   <!-- WHAT YOU'RE PROVING -->
   <div class="section">
-    <div class="kicker">What This Proves</div>
-    <h2>The Perfect Program You Quit Is Worthless.</h2>
+        <h2>The Perfect Program You Quit Is Worthless.</h2>
     <p class="lead">So this doesn't start with a complicated program, it starts with <strong>proof you can show up.</strong> It measures two things: your consistency every day, and your body on Day 1 and Day 28. Because before any program can change your body, you have to prove you'll stick around for it. That's what the 28 days build: the one thing every failed attempt was missing.</p>
     <div class="score-grid">
       <div class="score-card"><div class="sc-n">28</div><div class="sc-l">days of <strong>showing up</strong>, the habit every result is built on</div></div>
@@ -242,8 +247,7 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 
   <!-- COST OF WAITING -->
   <div class="section">
-    <div class="kicker">The Stakes</div>
-    <h2>Or Stay Woman One. See How That Goes.</h2>
+        <h2>Or Stay Woman One. See How That Goes.</h2>
     <p class="lead">Another year of letting one number decide whether you keep going. Another program you quit by week three because nobody was watching and nothing was measured. A year from now you'll either have 140 checkmarks of proof, or another story about "next time." <strong>Next time is now.</strong></p>
   </div>
 
@@ -283,8 +287,7 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 
   <!-- THE HANDOFF -->
   <div class="section">
-    <div class="kicker">What's Next</div>
-    <h2>Day 29</h2>
+        <h2>Day 29</h2>
     <div class="handoff">
       <div class="ht">You proved the behavior. Now prove the result.</div>
       <p>The 28-day challenge proves you can <strong>show up.</strong> The next step proves <strong>what showing up did to your body</strong>, measured, scanned, and put on paper. When you finish the challenge, you've earned the door to the full <strong>REBUILD</strong>: a real baseline, your avatar, a custom program, and a graduation report that proves exactly what changed. <strong>The 28 days built your discipline, your habits, your momentum, so on Day 29 you don't start over. You walk into the program already knowing how to show up, already used to the format, and hit it full speed.</strong></p>
