@@ -199,6 +199,22 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 .pg-rpe{display:none;margin-top:.5rem;font-size:.82rem;line-height:1.55;color:var(--dim-2);background:var(--black);border:1px solid var(--border);border-radius:4px;padding:.65rem .8rem;}
 .pg-rpe b{color:var(--gold);}
 .pg-ex.rpe .pg-rpe{display:block;}
+
+/* Cohort 1 results */
+.rs{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:.4rem;}
+@media(min-width:720px){.rs{grid-template-columns:1fr 1fr;}}
+.rs-card{background:var(--black-2);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:6px;padding:1.3rem 1.3rem 1.1rem;}
+.rs-name{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.03em;line-height:1;}
+.rs-name small{font-family:'Barlow',sans-serif;font-size:.8rem;letter-spacing:0;color:var(--dim);margin-left:.3rem;}
+.rs-big{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0 .9rem;}
+.rs-big b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.6rem;line-height:1;color:var(--gold);}
+.rs-big span{display:block;font-size:.8rem;color:var(--dim-2);margin-top:.2rem;line-height:1.3;}
+.rs-t{width:100%;border-collapse:collapse;font-size:.88rem;}
+.rs-t td{padding:.45rem 0;border-top:1px solid var(--border);color:var(--dim-2);}
+.rs-t td:last-child{text-align:right;color:var(--white);font-weight:600;white-space:nowrap;}
+.rs-q{margin-top:.9rem;font-size:.9rem;font-style:italic;color:var(--dim-2);line-height:1.5;}
+.rs-q span{display:block;font-style:normal;font-size:.78rem;font-weight:700;color:var(--gold);margin-top:.3rem;}
+.rs-note{font-size:.75rem;color:var(--dim);margin-top:.9rem;text-align:center;}
 </style>
 </head>
 <body>
@@ -212,6 +228,38 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
     <a href="https://shop.beacons.ai/j_holmes9/a4a35a9b-925c-4d6e-b0d8-b3aea118d684" class="join-btn">Join The Challenge: $79</a>
     <div class="cta-note">Only 10 spots · Doors close January 9 · We start Sunday, January 10</div>
     <p class="hero-coach">Former D1 Wide Receiver · Former Pro Athlete · ISSA Certified Personal Trainer</p>
+  </div>
+
+  <!-- COHORT 1 RESULTS -->
+  <div class="section">
+    <div class="kicker">Cohort 1 Results</div>
+    <h2>What 28 Days Did.</h2>
+    <div class="rs">
+      <div class="rs-card">
+        <div class="rs-name">Jessica</div>
+        <div class="rs-big"><div><b>&minus;3.5&Prime;</b><span>off her waist</span></div><div><b>&minus;12</b><span>bpm resting heart rate</span></div></div>
+        <table class="rs-t">
+          <tr><td>Waist</td><td>33.5&Prime; &rarr; 30&Prime;</td></tr>
+          <tr><td>Resting heart rate</td><td>72 &rarr; 60 bpm</td></tr>
+          <tr><td>Plank</td><td>96 &rarr; 112 sec</td></tr>
+          <tr><td>Push-ups</td><td>8 &rarr; 10</td></tr>
+          <tr><td>Days checked in</td><td>26 of 28</td></tr>
+        </table>
+        <p class="rs-q">&ldquo;Ms. Consistency! Congratulations on 28 days of self investment!&rdquo; <span>Coach Justin</span></p>
+      </div>
+      <div class="rs-card">
+        <div class="rs-name">Jordan <small>(my partner)</small></div>
+        <div class="rs-big"><div><b>+65</b><span>seconds on her plank</span></div><div><b>+4</b><span>push-ups</span></div></div>
+        <table class="rs-t">
+          <tr><td>Plank</td><td>120 &rarr; 185 sec</td></tr>
+          <tr><td>Push-ups</td><td>29 &rarr; 33</td></tr>
+          <tr><td>Waist</td><td>29&Prime; &rarr; 28.5&Prime;</td></tr>
+          <tr><td>Best week</td><td>26 of 35</td></tr>
+        </table>
+        <p class="rs-q">&ldquo;Congratulations Jordan! 28 Days of Proof.&rdquo; <span>Coach Justin</span></p>
+      </div>
+    </div>
+    <p class="rs-note">Day 1 and Day 28 numbers recorded in the MRS app. Shared with written permission. Individual results vary.</p>
   </div>
 
   <!-- INSIDE THE APP -->
