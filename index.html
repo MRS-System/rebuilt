@@ -194,6 +194,11 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
 .pg-ex.logged .pg-log{background:none;color:var(--gold);border:1px solid var(--gold);}
 .pg-finish{padding:1rem 1.2rem 1.2rem;border-top:1px solid var(--border);text-align:center;font-size:.9rem;color:var(--dim);}
 .pg-finish.ready{color:var(--gold);font-weight:600;}
+
+.pg-rpeq{background:none;border:0;padding:0;margin-top:.55rem;color:var(--gold);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+.pg-rpe{display:none;margin-top:.5rem;font-size:.82rem;line-height:1.55;color:var(--dim-2);background:var(--black);border:1px solid var(--border);border-radius:4px;padding:.65rem .8rem;}
+.pg-rpe b{color:var(--gold);}
+.pg-ex.rpe .pg-rpe{display:block;}
 </style>
 </head>
 <body>
@@ -388,7 +393,7 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
   function open(i){ var s=P[i];
     body.innerHTML='<button class="pg-back">‹ Week 1</button><div class="pg-title"><div class="t">'+s.name+' · '+esc(s.focus)+'</div><div class="m" id="pgCount"></div></div><div class="pg-prog"><i id="pgProg"></i></div>'+
       s.ex.map(function(e,j){return '<div class="pg-ex'+(logged[i][j]?' logged':'')+'" data-e="'+j+'"><button class="pg-exh"><span class="pg-slot">'+e.slot+'</span><span><div class="n">'+esc(e.name)+'</div><div class="r">'+esc(e.rx)+'</div></span><span class="l">'+e.label+'</span></button>'+
-        '<div class="pg-exb"><div class="pg-cue">'+esc(e.cue)+'</div><div class="pg-rest">Rest '+esc(e.rest)+'</div><div class="pg-in"><div><label>Weight</label><input inputmode="decimal" placeholder="lb"></div><div><label>Sets</label><input inputmode="numeric" placeholder="'+(parseInt(e.rx)||'')+'"></div><div><label>Reps</label><input inputmode="numeric" placeholder="—"></div><div><label>Effort</label><input inputmode="numeric" placeholder="1–10"></div></div><button class="pg-log">'+(logged[i][j]?'Logged ✓':'Log it')+'</button></div></div>';}).join('')+
+        '<div class="pg-exb"><div class="pg-cue">'+esc(e.cue)+'</div><div class="pg-rest">Rest '+esc(e.rest)+'</div><div class="pg-in"><div><label>Weight</label><input inputmode="decimal" placeholder="lb"></div><div><label>Sets</label><input inputmode="numeric" placeholder="'+(parseInt(e.rx)||'')+'"></div><div><label>Reps</label><input inputmode="numeric" placeholder="—"></div><div><label>RPE</label><input inputmode="numeric" placeholder="1–10"></div></div><button class="pg-rpeq" type="button">What's RPE?</button><div class="pg-rpe">RPE is how hard the set felt, from 1 to 10. <b>10</b> means you couldn't do one more rep. <b>8</b> means you had about 2 left. <b>7</b> means about 3 left. Most of your working sets should land at 7 to 8.</div><button class="pg-log">'+(logged[i][j]?'Logged ✓':'Log it')+'</button></div></div>';}).join('')+
       '<div class="pg-finish" id="pgFinish"></div>';
     var cnt=function(){var n=logged[i].filter(Boolean).length; document.getElementById('pgCount').textContent=n+' of 6 logged · about '+s.min+' min';
       document.getElementById('pgProg').style.width=(n/6*100)+'%'; var f=document.getElementById('pgFinish'); f.className='pg-finish'+(n===6?' ready':'');
@@ -397,6 +402,7 @@ body{background:#0f0f0c;color:var(--white);font-family:'Barlow',sans-serif;line-
     body.querySelector('.pg-back').onclick=function(){list(); document.getElementById('pg').scrollIntoView({block:'nearest'});};
     body.querySelectorAll('.pg-ex').forEach(function(x){var j=+x.dataset.e;
       x.querySelector('.pg-exh').onclick=function(){var was=x.classList.contains('open'); body.querySelectorAll('.pg-ex.open').forEach(function(o){o.classList.remove('open');}); if(!was) x.classList.add('open');};
+      x.querySelector('.pg-rpeq').onclick=function(){x.classList.toggle('rpe');};
       x.querySelector('.pg-log').onclick=function(){logged[i][j]=!logged[i][j]; x.classList.toggle('logged',logged[i][j]); this.textContent=logged[i][j]?'Logged ✓':'Log it';
         if(logged[i][j]){x.classList.remove('open'); var nx=x.nextElementSibling; if(nx&&nx.classList.contains('pg-ex')&&!logged[i][+nx.dataset.e]) nx.classList.add('open');} cnt();};});
     cnt();
